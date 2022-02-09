@@ -1,0 +1,44 @@
+**Masonry Layout**이란, Pinterst의 Pin들처럼 벽돌처럼 쌓여있는 Layout을 말한다! <br/>
+물론 라이브러리를 사용하면 더 편리하게 쓸 수 있겠지만 CSS 공부할 겸 직접 만들어보기로 한다.
+
+## 1. [column-count](https://developer.mozilla.org/ko/docs/Web/CSS/CSS_Columns/Using_multi-column_layouts) 사용
+```typescript
+const Wrapper = styled.div`
+  column-count: 6;
+  column-gap: 0px;
+  @media all and (min-width: 1201px) and (max-width: 1500px) {
+    column-count: 5;
+    column-gap: 0.5em;
+  }
+  @media all and (min-width: 1024px) and (max-width: 1200px) {
+    column-count: 4;
+    column-gap: 0.5em;
+  }
+  @media all and (min-width: 768px) and (max-width: 1023px) {
+    column-count: 3;
+    column-gap: 0.5em;
+  }
+  @media all and (max-width: 767px) {
+    column-count: 2;
+    column-gap: 0.2em;
+  }
+`;
+
+const Pin = styled.div`
+  figure {
+    display: inline-block;
+    margin-top: 0em;
+    margin-bottom: 1.5em;
+    margin-left: 6px;
+    width: 95%;
+  }
+  img {
+    width: 100%;
+  }
+`;
+```
+![image](https://user-images.githubusercontent.com/67870795/153122096-1fcfd103-f692-4ada-a6ce-3af548ed3557.png)
+이 방식으로 하면 Pinterest의 레이아웃과 얼추 비슷해서 된 줄 알았으나 무한 스크롤과 함께 사용하기는 부적합하다. <br/>
+왜냐하면 위 스크린샷 사진을 보면 이해가 쉬운데... <br/>
+무한 스크롤은 스크롤이 일정 위치에 다다르면 일정 개수의 data를 추가로 fetch 하게 될 텐데, <br/>
+위 방식처럼 세로로 사진이 쌓이면 무한 스크롤 시, 사진이 아래에 쌓이는게 아니라 아예 레이아웃이 변경된다. <br/>
