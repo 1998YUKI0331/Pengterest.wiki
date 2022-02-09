@@ -6,6 +6,8 @@
 관찰하고자 하는 엘리먼트와 조상 엘리먼트 또는 viewport 간의 교차(Intersection)의 변화를 비동기적으로 감지하는 방법이다.<br>
 교차의 변화를 감지한다는 것은, 엘리먼트의 visibility에 관한 변화를 감지한다는 의미이다.<br>
 IntersectionObserver API는 엘리먼트가 보이는지 안보이는지를 쉽게 알 수 있도록 기능을 제공한다.<br>
+<br>
+
 ### 객체 생성과 구성 요소
 ```typescript
 const io = new IntersectionObserver(callback, {
@@ -14,6 +16,8 @@ const io = new IntersectionObserver(callback, {
   threshold: 1.0   //target이 root와 몇 % 교차했을 때, callback을 실행할지
 })
 ```
+<br>
+
 ### IntersectionObserver callback
 callback은 target의 visibility가 threshold 만큼 도달했을 때 호출될 함수다.<br>
 Element 배열인 entries와 자기 자신인 observer가 매개 변수로 전달된다. 예를 들어 아래와 같은 형태다.
