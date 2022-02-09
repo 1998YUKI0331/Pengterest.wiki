@@ -28,7 +28,7 @@ const callback = (entries: IntersectionObserverEntry[], io: IntersectionObserver
 ```
 <br><br>
 
-## IntersectionObserver API를 사용한 무한 스크롤
+## Infinite Scroll
 ```typescript
 const MainPage: React.FunctionComponent = () => {
   const [imgList, SetImgList] = useState<string[]>([]);
