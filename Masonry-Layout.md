@@ -1,6 +1,8 @@
 **Masonry Layout**이란, Pinterst의 Pin들처럼 벽돌처럼 쌓여있는 Layout을 말한다! <br/>
 물론 라이브러리를 사용하면 더 편리하게 쓸 수 있겠지만 CSS 공부할 겸 직접 만들어보기로 한다.
 
+<br/><br/>
+
 ## [column-count](https://developer.mozilla.org/ko/docs/Web/CSS/CSS_Columns/Using_multi-column_layouts) 사용
 ```typescript
 const Wrapper = styled.div`
@@ -41,9 +43,14 @@ const Pin = styled.div`
 이 방식으로 하면 Pinterest의 레이아웃과 얼추 비슷해서 된 줄 알았으나 무한 스크롤과 함께 사용하기는 부적합하다. <br/>
 왜냐하면 위 스크린샷 사진을 보면 이해가 쉬운데... <br/>
 무한 스크롤은 스크롤이 일정 위치에 다다르면 일정 개수의 data를 추가로 fetch 하게 될 텐데, <br/>
-위 방식처럼 세로로 사진이 쌓이면 무한 스크롤 시, 사진이 아래에 쌓이는게 아니라 아예 레이아웃이 변경된다. <br/>
+위 방식처럼 세로로 사진이 쌓이면 무한 스크롤 시, 사진이 아래에 쌓이는게 아니라 아예 레이아웃이 변경된다. <br/><br/><br/>
 
 
-![image](https://user-images.githubusercontent.com/67870795/153462555-a2aa8009-6eea-4cda-987c-68fea11bb8e1.png)
+## resize 시, column 수 조정
+
+![image](https://user-images.githubusercontent.com/67870795/153462730-8999b62b-0e35-422a-a8b7-4eff2d434faf.png)
 
 
+<br><br>
+
+출처: [React Masonry Grid](https://codepen.io/golle404/pen/wWoXwz?editors=0110)
