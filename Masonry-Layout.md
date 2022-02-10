@@ -42,3 +42,8 @@ const Pin = styled.div`
 왜냐하면 위 스크린샷 사진을 보면 이해가 쉬운데... <br/>
 무한 스크롤은 스크롤이 일정 위치에 다다르면 일정 개수의 data를 추가로 fetch 하게 될 텐데, <br/>
 위 방식처럼 세로로 사진이 쌓이면 무한 스크롤 시, 사진이 아래에 쌓이는게 아니라 아예 레이아웃이 변경된다. <br/>
+
+
+![image](https://user-images.githubusercontent.com/67870795/153462555-a2aa8009-6eea-4cda-987c-68fea11bb8e1.png)
+
+
