@@ -1,6 +1,5 @@
 **Masonry Layout**이란, Pinterst의 Pin들처럼 벽돌처럼 쌓여있는 Layout을 말한다! <br/>
 물론 라이브러리를 사용하면 더 편리하게 쓸 수 있겠지만 CSS 공부할 겸 직접 만들어보기로 한다.
-
 <br/><br/>
 
 ## [column-count](https://developer.mozilla.org/ko/docs/Web/CSS/CSS_Columns/Using_multi-column_layouts) 사용
