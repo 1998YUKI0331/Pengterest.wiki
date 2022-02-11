@@ -82,6 +82,8 @@ const MainPage: React.FunctionComponent = () => {
 
 export default MainPage;
 ```
+전체 코드는 위와 같다. return 부분에서 if-else로 나눠서 렌더링하는 것을 확인할 수 있는데,<br>
+관찰되는 요소가 있으면 boxRef를 지정하고 아래에서 15번째에 해당하는 박스를 관찰하기 위함이다.<br>
 <br><br>
 
 출처: [IntersectionObserver API](https://velog.io/@doondoony/IntersectionObserver), [[React] 무한 스크롤(Infinite Scroll) 사용하기](https://jforj.tistory.com/202)
