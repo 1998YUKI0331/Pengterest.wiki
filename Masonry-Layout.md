@@ -34,9 +34,71 @@ const Wrapper = styled.div`
 
 
 ## resize 시, column 수 조정
+```typescript
+const MasonryDiv = styled.div`
+  display: flex;
+  flex-direction: row;
+`;
 
+interface MasonryProps {
+  brakePoints: number[];
+  children: any;  //any 타입 나중에 수정
+}
+
+const Masonry: React.FunctionComponent<MasonryProps> = (props) => {
+  const [columns, setColumns] = useState(1);
+  const MasonryRef = useRef<HTMLDivElement>(null);
+
+  const onResize = () => {
+    if (MasonryRef.current?.offsetWidth) { // number | undefined
+      const curColumns: number = getColumns(MasonryRef.current?.offsetWidth);
+      curColumns !== columns ? setColumns(curColumns) : null;
+    }
+  }
+
+  const getColumns = (w: number) => {
+    return props.brakePoints.reduceRight((p: number, c: number, i: number) => {
+      return c < w ? p : i;
+    }, props.brakePoints.length) + 1;
+  }
+
+  useEffect(() => {
+    onResize();
+    window.addEventListener('resize', onResize);
+  }, []);
+   
+  const mapChildren = () => {
+    let col = [] as any;
+    for (let i = 0; i < columns; i++) {
+      col.push([""]);
+    }
+    return props.children.reduce((p: number, c: number, i: number) => {
+      p[i % columns].push(c);
+      return p;
+    }, col);
+   }
+   
+  return (
+    <MasonryDiv ref={MasonryRef}>
+      {mapChildren().map((col, ci) => {
+        return (
+          <div key={ci} >
+            {col.map((child, i) => {
+              return <div key={i}>{child}</div>
+            })}
+          </div>
+        )
+      })}
+    </MasonryDiv>
+  )
+}
+```
 ![image](https://user-images.githubusercontent.com/67870795/153462730-8999b62b-0e35-422a-a8b7-4eff2d434faf.png)
-[이 커밋 참조](https://github.com/1998YUKI0331/Pengterest/commit/5a84b0ff62e88e74fcafe8c2174fb6ecf4355f5b)
+[이 커밋 참조](https://github.com/1998YUKI0331/Pengterest/commit/5a84b0ff62e88e74fcafe8c2174fb6ecf4355f5b) <br>
+pure CSS만 사용하지 않고, 자바스크립트로 window 크기가 resize 될 때마다 column 수를 새로 카운트함. <br>
+mapChildren() 에서 각 column에 해당하는 child(내 코드에선 PinChunk)를 넣어주고 맵핑한다. <br>
+그리고 여기서 [Array.prototype.reduce()](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce) 를 알게됐는데 배열을 하나로 합치는 callback에 대응하게 하나로 합친다 생각하면 쉽다.
+
 <br><br>
 
 출처: [React Masonry Grid](https://codepen.io/golle404/pen/wWoXwz?editors=0110)
