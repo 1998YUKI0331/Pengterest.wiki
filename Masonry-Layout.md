@@ -24,21 +24,9 @@ const Wrapper = styled.div`
     column-gap: 0.2em;
   }
 `;
-
-const Pin = styled.div`
-  figure {
-    display: inline-block;
-    margin-top: 0em;
-    margin-bottom: 1.5em;
-    margin-left: 6px;
-    width: 95%;
-  }
-  img {
-    width: 100%;
-  }
-`;
 ```
 ![image](https://user-images.githubusercontent.com/67870795/153122096-1fcfd103-f692-4ada-a6ce-3af548ed3557.png)
+[이 커밋 참조](https://github.com/1998YUKI0331/Pengterest/commit/8e7abc7b2bc7df3f35b6bb9f19bba035cb2f82bc)  <br/>
 이 방식으로 하면 Pinterest의 레이아웃과 얼추 비슷해서 된 줄 알았으나 무한 스크롤과 함께 사용하기는 부적합하다. <br/>
 왜냐하면 위 스크린샷 사진을 보면 이해가 쉬운데... <br/>
 무한 스크롤은 스크롤이 일정 위치에 다다르면 일정 개수의 data를 추가로 fetch 하게 될 텐데, <br/>
@@ -48,8 +36,7 @@ const Pin = styled.div`
 ## resize 시, column 수 조정
 
 ![image](https://user-images.githubusercontent.com/67870795/153462730-8999b62b-0e35-422a-a8b7-4eff2d434faf.png)
-
-
+[이 커밋 참조](https://github.com/1998YUKI0331/Pengterest/commit/5a84b0ff62e88e74fcafe8c2174fb6ecf4355f5b)
 <br><br>
 
 출처: [React Masonry Grid](https://codepen.io/golle404/pen/wWoXwz?editors=0110)
