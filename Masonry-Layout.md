@@ -97,7 +97,12 @@ const Masonry: React.FunctionComponent<MasonryProps> = (props) => {
 [이 커밋 참조](https://github.com/1998YUKI0331/Pengterest/commit/5a84b0ff62e88e74fcafe8c2174fb6ecf4355f5b) <br>
 pure CSS만 사용하지 않고, 자바스크립트로 window 크기가 resize 될 때마다 column 수를 새로 카운트함. <br>
 mapChildren() 에서 각 column에 해당하는 child(내 코드에선 PinChunk)를 넣어주고 맵핑한다. <br>
-그리고 여기서 [reduce()](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce)를 알게됐는데 배열을 하나로 합치는 callback에 대응하게 하나로 합친다 생각하면 쉽다.
+그리고 여기서 [reduce()](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce)를 알게됐는데 배열을 하나로 합치는 callback에 대응하게 하나로 합친다 생각하면 쉽다. <br><br>
+
+![image](https://user-images.githubusercontent.com/67870795/153993972-74c265db-2eea-4a5e-93b2-6a69dd0d6738.png)
+그치만...😢 또 문제가 있는데 이 방식은 현재 열에서 어느 열이 가장 길이가 짧은지 고려하는 것이 아니라, <br>
+열에 차례대로 들어가는 방식이기 때문제 무한스크롤 하다보면 아래처럼 특정 열에 큰 여백이 생긴다. <br>
+우연히 특정 열에 사진 높이가 작은 사진이 몰리면서 생긴 일인데, 이건 차차 수정해나가기로... 하좌.
 
 <br><br>
 
