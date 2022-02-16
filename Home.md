@@ -1,1 +1,1 @@
-Welcome to the Pengterest!
+Welcome to the Pengterest wiki!
