@@ -4,10 +4,10 @@
 
 ## Database Model
 Pengterest 프로젝트에서 사용한 스키마는 총 3개로 User, Pin, Famous이다. <br>
-User는 각각의 사용자를 나타내며 Pin은 각각의 pin을 나타낸다. 그리고 Famous는 Pengterest에서 인기있는 핀을 의미한다.<br><br>
+User는 각각의 사용자를 나타내며 Pin은 각각의 pin을 나타낸다. 그리고 Famous는 Pengterest에서 인기있는 핀이다.<br><br>
 
 ### User Schema
-user의 로그인 처리는 firebaseAuth의 구글 로그인으로 하기 때문에 userEmail은 로그인된 사용자의 구글 이메일이다. <br>
+로그인 처리는 firebaseAuth의 구글 로그인으로 하기 때문에 userEmail은 로그인된 사용자의 구글 이메일이다. <br>
 사용자가 로그인할 때마다 UserSchema에 없는 userEmail이면 collection에 새로운 document가 추가된다.
 ```javascript
 const UserSchema = new mongoose.Schema({
