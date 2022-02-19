@@ -42,7 +42,6 @@ const Dropdown: React.FunctionComponent<dropdownProps> = (props) => {
 };
 ```
 
-
 <br><br>
 
 ## 마지막 mouseOver는 회색으로
@@ -90,7 +89,50 @@ const Dropdown: React.FunctionComponent<dropdownProps> = (props) => {
 의외로 간단하게 해결됐다. styled-component에서 javascript 문법을 쓸 수 있다지만 매우 한정적이라,<br>
 맵핑되고 있는 jsx 자체에서 hoverItem에 해당하는 Item의 배경 색상을 바꿔주었더니 해결됐다.
 
+<br><br>
+
+## dropdown의 크기과 방향 조절
+각 버튼마다 dropdown의 크기와 위치를 조정해주고 싶다면 width, top, left props도 추가해주면 된다.<br>
+아래 처럼 해주면 되는데 여기서 주의할 점은, DropdownmDiv는 position: absolute;이기 때문에 부모 컴포넌트에서 <br>
+position: relative; 인 컴포넌트안에 Dropdown을 감싸야 Dropdown이 부모에 종속되어 position이 결정된다.
+```typescript
+const DropdownmDiv = styled.div<divProps>`
+  text-align: start;
+  background: white;
+  position: absolute;
+  top: ${props => (props.top)}px;
+  left: ${props => (props.left)}px;
+  width: ${props => (props.width)}px;
+  z-index: 3;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(33, 33, 33, .1);
+  padding: 10px;
+`;
+
+const Dropdown: React.FunctionComponent<dropdownProps> = (props) => {
+  const [hoverItem, SetHoverItem] = useState<number>(0);
+  const dropdownOut = useRef() as React.MutableRefObject<HTMLDivElement>;
+  useOutsideClick(dropdownOut, props.setClick)
+
+  return (
+      <DropdownmDiv 
+        ref={dropdownOut}             
+        top={props.top} left={props.left} width={props.width}>
+        {props.itemList.map((item, idx) =>
+          <Item 
+            key={idx}
+            onMouseOver={e => SetHoverItem(idx + 1)}
+            onClick={e => props.funcList[idx]()}
+            style={{background: `${hoverItem === (idx + 1) ? "#F0F0F0" : "white"}`}}
+          >{item}</Item>
+        )}
+      </DropdownmDiv>
+  );
+};
+```
 
 <br><br>
 
-출처: 
+설명에 필요한 부분만 코드를 잘라서 이해가 안될 수 있는데 [이 커밋](https://github.com/1998YUKI0331/Pengterest/commit/26c0a59c1bcb765f3d0f512e916507c098063389)을 참조하면 이 페이지에서 한 내용들이 있다.
+
+출처: 유키 머리
