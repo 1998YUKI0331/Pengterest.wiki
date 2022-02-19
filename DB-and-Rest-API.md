@@ -50,7 +50,8 @@ const FamousSchema = new mongoose.Schema({
 |저장 pin 조회|GET|/user/saved|userEmail|userSavedPins|
 |생성 pin 조회|GET|/user/created|userEmail|userCreatedPins|
 |모든 pin 조회|POST|/pin/||pinList|
-|검색 pin 조회|POST|/pin/seach|pinKeyword|pinList|
+|pinKeyword 검색|POST|/pin/seach|pinKeyword|pinList|
+|pinId 검색|POST|/pin/detail|pinId|pin|
 |pin 생성|POST|/pin/created|userEmail, pinUrl||
 |famous 조회|GET|/famous||famousList|
 |famous 생성|POST|/famous|pinUrl, pinKeyword||
