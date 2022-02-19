@@ -10,6 +10,11 @@ Pinterest에는 위와 같은 Dropdown 리스트가 많이 등장한다. 웬만�
 Pinterest에서 사용하는 Dropdown을 재사용성과 확장성을 고려해서 만드려면 아래와 같은 사항들이 요구된다. <br>
 1. 각각의 메뉴의 Dropdown의 항목의 개수는 모두 다르다. 유동적인 Dropdown을 만들어야 한다.
 2. user가 마지막으로 mouseOver한 항목은 배경이 회색으로 바뀌어 있어야 한다.
+3. 각 메뉴마다 Dropdown 크기와 위치하는 방향이 다르다. 아래 사진을 참고하면 이해가 쉽다.
+
+|버튼 아래에 위치, width 작음|버튼 왼쪽에 위치, width 큼|
+|:--:|:--:|
+|![image](https://user-images.githubusercontent.com/67870795/154810115-e6497a4b-99e0-4fe8-9186-0b4115bc59d8.png)|![image](https://user-images.githubusercontent.com/67870795/154810164-15dfe7c7-a1d8-4d57-b987-86af9f328301.png)|
 
 <br><br>
 
